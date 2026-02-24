@@ -3,48 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Vocabulary Game</title>
+    <title>Memory Game - Respiratory Vocabulary</title>
     <style>
         body { font-family: Arial, sans-serif; }
-        .term { margin: 10px; cursor: pointer; display: inline-block; padding: 10px; border: 1px solid #ccc; }
-        .correct { background-color: lightgreen; }
-        .incorrect { background-color: lightcoral; }
+        .memory-game { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 50px; }
+        .card { width: 100px; height: 100px; background-color: #fff; border: 1px solid #ccc; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #000; cursor: pointer; }
     </style>
 </head>
 <body>
-    <h1>Interactive Vocabulary Game on the Respiratory System</h1>
-    <p>Click on the terms below to test your knowledge!</p>
-    <div id="terms">
-        <div class="term" onclick="checkTerm('Alveoli')">Alveoli</div>
-        <div class="term" onclick="checkTerm('Bronchi')">Bronchi</div>
-        <div class="term" onclick="checkTerm('Bronchioles')">Bronchioles</div>
-        <div class="term" onclick="checkTerm('Capillaries')">Capillaries</div>
-        <div class="term" onclick="checkTerm('Diaphragm')">Diaphragm</div>
-        <div class="term" onclick="checkTerm('Epiglottis')">Epiglottis</div>
-        <div class="term" onclick="checkTerm('Larynx')">Larynx</div>
-        <div class="term" onclick="checkTerm('Lungs')">Lungs</div>
-        <div class="term" onclick="checkTerm('Nasal cavity')">Nasal cavity</div>
-        <div class="term" onclick="checkTerm('Pleura')">Pleura</div>
-        <div class="term" onclick="checkTerm('Respiratory system')">Respiratory system</div>
-        <div class="term" onclick="checkTerm('Sinuses')">Sinuses</div>
-        <div class="term" onclick="checkTerm('Trachea')">Trachea</div>
-        <div class="term" onclick="checkTerm('Ventilation')">Ventilation</div>
-        <div class="term" onclick="checkTerm('Gas exchange')">Gas exchange</div>
-        <div class="term" onclick="checkTerm('Oxygen')">Oxygen</div>
-        <div class="term" onclick="checkTerm('Carbon dioxide')">Carbon dioxide</div>
-        <div class="term" onclick="checkTerm('Inhalation')">Inhalation</div>
-        <div class="term" onclick="checkTerm('Exhalation')">Exhalation</div>
-        <div class="term" onclick="checkTerm('Tidal volume')">Tidal volume</div>
-        <div class="term" onclick="checkTerm('Vital capacity')">Vital capacity</div>
-        <div class="term" onclick="checkTerm('Pulmonary fibrosis')">Pulmonary fibrosis</div>
-        <div class="term" onclick="checkTerm('Asthma')">Asthma</div>
-        <div class="term" onclick="checkTerm('Cilia')">Cilia</div>
-        <div class="term" onclick="checkTerm('Surfactant')">Surfactant</div>
+    <h1>Memory Game - Respiratory Vocabulary</h1>
+    <div class="memory-game">
+        <!-- Cards will be dynamically generated here -->
     </div>
     <script>
-        function checkTerm(term) {
-            alert('You clicked on: ' + term);
-            // Additional interactivity can be added here
+        const vocabularyTerms = [
+            { term: "Alveoli", definition: "Tiny air sacs in the lungs where gas exchange occurs." },
+            { term: "Bronchi", definition: "The main passageways that direct air into the lungs." },
+            { term: "Diaphragm", definition: "A muscle that aids in breathing by contracting and relaxing." },
+            { term: "Epiglottis", definition: "A flap that covers the trachea during swallowing to prevent food from entering the airway." },
+            { term: "Hemoglobin", definition: "A protein in red blood cells that carries oxygen." },
+            { term: "Larynx", definition: "The voice box located in the throat." },
+            { term: "PaCO2", definition: "Partial pressure of carbon dioxide, important for respiratory function." },
+            { term: "Pleura", definition: "Membranes surrounding the lungs." },
+            { term: "Surfactant", definition: "A substance that reduces surface tension in the alveoli." },
+            { term: "Trachea", definition: "The windpipe, a tube that connects the throat to the lungs." },
+            { term: "Ventilation", definition: "The process of moving air in and out of the lungs." },
+            { term: "Asthma", definition: "A condition characterized by inflamed airways." },
+            { term: "COPD", definition: "Chronic obstructive pulmonary disease, a group of lung diseases." },
+            { term: "Pneumonia", definition: "An infection that inflames the air sacs in one or both lungs." },
+            { term: "Capacity", definition: "The maximum amount of air the lungs can hold." },
+            { term: "Tidal Volume", definition: "The amount of air moved in or out during normal breathing." },
+            { term: "Vital Capacity", definition: "The maximum amount of air that can be exhaled after a maximal inhalation." },
+            { term: "FEV1", definition: "Forced expiratory volume in one second, used to measure lung function." },
+            { term: "Spirometry", definition: "A test that measures the volume of air inhaled and exhaled." },
+            { term: "Cilia", definition: "Tiny hair-like structures that trap and move particles out of the lungs." },
+            { term: "Oxygenation", definition: "The process of supplying oxygen to the body's tissues." },
+            { term: "Pulmonary", definition: "Relating to the lungs." },
+            { term: "Orthopnea", definition: "Difficulty breathing while lying down." },
+            { term: "Hyperventilation", definition: "Breathing at an abnormally rapid rate." },
+            { term: "Hypoxemia", definition: "Low levels of oxygen in the blood." }
+        ];
+
+        // Shuffle and duplicate the vocabulary terms
+        const cardData = [...vocabularyTerms, ...vocabularyTerms].sort(() => 0.5 - Math.random());
+
+        // Create cards for the memory game
+        cardData.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.dataset.term = item.term;
+            card.textContent = item.term;
+            card.addEventListener('click', flipCard);
+            document.querySelector('.memory-game').appendChild(card);
+        });
+
+        let hasFlippedCard = false;
+        let firstCard, secondCard;
+
+        function flipCard() {
+            this.classList.add('flipped');
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = this;
+            } else {
+                secondCard = this;
+                checkForMatch();
+            }
+        }
+
+        function checkForMatch() {
+            const isMatch = firstCard.dataset.term === secondCard.dataset.term;
+            isMatch ? resetCards() : unflipCards();
+        }
+
+        function resetCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            resetGame();
+        }
+
+        function unflipCards() {
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                resetGame();
+            }, 1500);
+        }
+
+        function resetGame() {
+            [hasFlippedCard, firstCard, secondCard] = [false, null, null];
         }
     </script>
 </body>
