@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Vocabulary Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .term { margin: 10px; cursor: pointer; display: inline-block; padding: 10px; border: 1px solid #ccc; }
+        .correct { background-color: lightgreen; }
+        .incorrect { background-color: lightcoral; }
+    </style>
+</head>
+<body>
+    <h1>Interactive Vocabulary Game on the Respiratory System</h1>
+    <p>Click on the terms below to test your knowledge!</p>
+    <div id="terms">
+        <div class="term" onclick="checkTerm('Alveoli')">Alveoli</div>
+        <div class="term" onclick="checkTerm('Bronchi')">Bronchi</div>
+        <div class="term" onclick="checkTerm('Bronchioles')">Bronchioles</div>
+        <div class="term" onclick="checkTerm('Capillaries')">Capillaries</div>
+        <div class="term" onclick="checkTerm('Diaphragm')">Diaphragm</div>
+        <div class="term" onclick="checkTerm('Epiglottis')">Epiglottis</div>
+        <div class="term" onclick="checkTerm('Larynx')">Larynx</div>
+        <div class="term" onclick="checkTerm('Lungs')">Lungs</div>
+        <div class="term" onclick="checkTerm('Nasal cavity')">Nasal cavity</div>
+        <div class="term" onclick="checkTerm('Pleura')">Pleura</div>
+        <div class="term" onclick="checkTerm('Respiratory system')">Respiratory system</div>
+        <div class="term" onclick="checkTerm('Sinuses')">Sinuses</div>
+        <div class="term" onclick="checkTerm('Trachea')">Trachea</div>
+        <div class="term" onclick="checkTerm('Ventilation')">Ventilation</div>
+        <div class="term" onclick="checkTerm('Gas exchange')">Gas exchange</div>
+        <div class="term" onclick="checkTerm('Oxygen')">Oxygen</div>
+        <div class="term" onclick="checkTerm('Carbon dioxide')">Carbon dioxide</div>
+        <div class="term" onclick="checkTerm('Inhalation')">Inhalation</div>
+        <div class="term" onclick="checkTerm('Exhalation')">Exhalation</div>
+        <div class="term" onclick="checkTerm('Tidal volume')">Tidal volume</div>
+        <div class="term" onclick="checkTerm('Vital capacity')">Vital capacity</div>
+        <div class="term" onclick="checkTerm('Pulmonary fibrosis')">Pulmonary fibrosis</div>
+        <div class="term" onclick="checkTerm('Asthma')">Asthma</div>
+        <div class="term" onclick="checkTerm('Cilia')">Cilia</div>
+        <div class="term" onclick="checkTerm('Surfactant')">Surfactant</div>
+    </div>
+    <script>
+        function checkTerm(term) {
+            alert('You clicked on: ' + term);
+            // Additional interactivity can be added here
+        }
+    </script>
+</body>
+</html>
